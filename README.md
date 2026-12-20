@@ -1,5 +1,3 @@
-# Spare-parts-Generator-BUK
-<!DOCTYPE html>
 .row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:end}
 .fld{min-width:0;font-size:11px;color:var(--mu)}
 .st button{width:28px;height:38px;flex:none;border:1px solid var(--bd);background:var(--card);font-size:18px}
