@@ -2,236 +2,134 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>รายการอะไหล่ Generator</title>
+<meta charset="utf-8">
+<title>อะไหล่ Gen 1000</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--blue:#1e5aa8;--bg:#f4f6fa;--red:#d9363e;--green:#2e9b4f}
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2433;--mu:#6b778c;--ac:#1f4fd8;--bd:#dde3ee;--warn:#fff1e6;--wb:#f0a060;--ok:#1a7f4b;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2130;--tx:#e8edf6;--mu:#93a0b8;--ac:#6d93ff;--bd:#2c364a;--warn:#3a2a1c;--wb:#b87333;--ok:#4cc38a;--bad:#ff7b7b}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2130;--tx:#e8edf6;--mu:#93a0b8;--ac:#6d93ff;--bd:#2c364a;--warn:#3a2a1c;--wb:#b87333;--ok:#4cc38a;--bad:#ff7b7b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Sarabun","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#222}
-header{background:var(--blue);color:#fff;padding:16px 20px}
-header h1{margin:0;font-size:1.3rem}
-header small{opacity:.85}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5}
-button{border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit;background:#e8eef8;color:var(--blue)}
-button.primary{background:var(--blue);color:#fff}
-button.danger{background:#fdeaea;color:var(--red)}
-.tabs{display:flex;gap:4px;padding:12px 20px 0;flex-wrap:wrap}
-.tab{background:#dfe6f1;border-radius:8px 8px 0 0}
-.tab.active{background:#fff;font-weight:bold}
-main{background:#fff;margin:0 20px 20px;padding:16px;border-radius:0 8px 8px 8px;overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:780px}
-th,td{border:1px solid #e1e5ec;padding:6px;text-align:left;vertical-align:middle}
-th{background:#eef3fb;font-size:.9rem;white-space:nowrap}
-input{width:100%;border:1px solid transparent;background:transparent;padding:4px;font:inherit;border-radius:4px}
-input:hover{border-color:#ccd}
-input:focus{border-color:var(--blue);background:#fff;outline:none}
-input.num{text-align:right;background:#fffbe6;border-color:#f0e2a8;min-width:70px}
-.order,.calc{text-align:right;font-weight:bold;white-space:nowrap}
-.need{color:var(--red)}.ok{color:var(--green)}
-.summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.card{flex:1;min-width:150px;background:#f7f9fc;border-left:4px solid var(--blue);padding:10px;border-radius:6px}
-.card b{font-size:1.4rem;display:block}
-.card.red{border-color:var(--red)}.card.green{border-color:var(--green)}
-.del{background:none;color:#999;padding:2px 6px}
-.add{margin-top:10px}
-h3{margin:18px 0 8px;color:var(--blue)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:6px;display:none;z-index:10}
-@media print{.toolbar,.tabs,.del,.add{display:none}main{margin:0}}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Sarabun","Noto Sans Thai",Arial,sans-serif;max-width:720px;margin:0 auto;padding:12px 12px 40px}
+h1{font-size:18px;margin:4px 0 2px}.sub{color:var(--mu);font-size:12px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;padding:9px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-size:13px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input,button{font:inherit;color:var(--tx)}
+.srch{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);margin-bottom:8px}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
+.item.f{background:var(--warn);border-color:var(--wb)}
+.top{display:flex;justify-content:space-between;gap:8px}
+.nm{font-weight:600;font-size:14px}.pn{color:var(--mu);font-size:12px}
+.del{border:none;background:none;color:var(--mu);font-size:18px;padding:0 4px}
+.row{display:flex;gap:10px;margin-top:8px;align-items:end}
+.fld{flex:1;font-size:11px;color:var(--mu)}
+.st{display:flex;align-items:center;margin-top:3px}
+.st button{width:34px;height:36px;border:1px solid var(--bd);background:var(--card);font-size:18px}
+.st button:first-child{border-radius:8px 0 0 8px}.st button:last-child{border-radius:0 8px 8px 0}
+.st input{width:100%;min-width:0;height:36px;text-align:center;border:1px solid var(--bd);border-left:0;border-right:0;background:var(--card);font-weight:600;color:var(--ac)}
+.rem{flex:1;text-align:center;font-size:11px;color:var(--mu)}.rem b{display:block;font-size:20px;color:var(--ok);margin-top:1px}.rem b.neg{color:var(--bad)}
+.badge{font-size:11px;color:#b45a00;margin-top:4px}
+.add{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px dashed var(--bd);border-radius:12px;padding:10px;margin-top:10px}
+.add input{flex:1 1 120px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:#fff}
+.btn.g{background:none;color:var(--ac)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:center}.tbl th{font-size:11px;color:var(--mu)}
+.tbl input{width:70px;padding:6px;border:1px solid var(--bd);border-radius:6px;text-align:center;background:var(--card)}
+.sec{font-weight:600;margin:14px 0 6px;font-size:14px}
+.note{color:var(--mu);font-size:11px;margin-top:8px;line-height:1.5}
+.sum{font-size:12px;color:var(--mu);margin:2px 2px 8px}
 </style>
 </head>
 <body>
-<header>
-  <h1>รายการอะไหล่และวัสดุสิ้นเปลือง Generator</h1>
-  <small id="saved">บันทึกอัตโนมัติในเครื่องนี้</small>
-</header>
-<div class="toolbar">
-  <button class="primary" onclick="shareLink()">🔗 คัดลอกลิงก์แชร์</button>
-  <button onclick="exportCSV()">⬇️ ดาวน์โหลด CSV</button>
-  <button onclick="window.print()">🖨️ พิมพ์</button>
-  <button class="danger" onclick="resetData()">↺ คืนค่าเริ่มต้น</button>
-</div>
+<h1>อะไหล่ Gen 1000</h1>
+<div class="sub">ข้อมูลจากกระดาน Day 1 Portable gen. 4 June 26 • <span id="st"></span></div>
 <div class="tabs" id="tabs"></div>
-<main id="view"></main>
-<div class="toast" id="toast"></div>
-
+<div id="view"></div>
+<div class="add" style="margin-top:14px"><button class="btn g" id="exp">⬇ สำรองข้อมูล (JSON)</button><label class="btn g" style="cursor:pointer">⬆ นำเข้าข้อมูล<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
 <script>
-const R=(name,part,brand,req,unit,note)=>({name,part,brand,req,stock:0,unit,note});
-const DEFAULT={
-  atlas:[
-    R("Fuel filter","24603189","",2,"ea",""),
-    R("Fuel pre filter","2914879600","",2,"ea","ตรวจสอบ Part No. อีกครั้ง (ลายมืออ่านไม่ชัด)"),
-    R("Fuel filter (ไม่ระบุชื่อชัดเจน)","20734769","",2,"ea","ตรวจสอบชื่อและ Part No."),
-    R("Lube oil filter","23075368","",4,"ea","ตรวจสอบ Part No."),
-    R("Lube oil filter","23075367","",2,"ea",""),
-    R("Air filter","C30210/3 / CF810","",4,"ea","ตรวจสอบว่าแยกเป็น 2 รายการหรือไม่"),
-    R("AVR","D350","",2,"ea",""),
-    R("Spark Arrestor","","",2,"ea","")
-  ],
-  gen:[
-    R("Lube oil filter Return","B7577","Baldwin",8,"ea",""),
-    R("Lube oil filter","P551670","Donaldson",16,"ea",""),
-    R("Water separator fuel filter","2020V30-C","Perkins",12,"ea","ตรวจสอบจำนวน (อ่านไม่ชัด)"),
-    R("Fuel filter","P550202","Donaldson",12,"ea","ตรวจสอบจำนวน (อ่านไม่ชัด)"),
-    R("Coolant filter","WF2053","Fleetguard",0,"ea","ไม่ได้ระบุจำนวนบนกระดาน"),
-    R("Air filter","","",3,"ea",""),
-    R("AVR","","",1,"ea",""),
-    R("Belt Alternator","","",1,"ea",""),
-    R("Oil 15W40","","",4.5,"Drum",""),
-    R("Crank seal","FP-3016792","",1,"ea",""),
-    R("Rear crank shaft seal","FP-3630?1","",1,"ea","ตรวจสอบ Part No. (อ่านไม่ชัด)"),
-    R("ปะเก็นฝาครอบวาล์ว","","",6,"ea",""),
-    R("Rocker cover gasket","FP-3175856","",3,"ea",""),
-    R("Gasket filter head","3629387","",1,"ea","")
-  ],
-  cons:[
-    R("ไส้กรองน้ำมัน","","",1,"ea","ข้อความบนกระดานเลือนลาง ตรวจสอบอีกครั้ง"),
-    R("Clamp Exhaust","2019-2YD","",2,"ea","ตรวจสอบรหัส"),
-    R("Pressure gauge","10 bar (140 psi)","",1,"ea",""),
-    R("Fiber Glass filter","","",13,"pack",""),
-    R("น้ำกลั่น","","",21,"ขวด",""),
-    R("Coolant","","",300,"ลิตร","")
-  ],
-  pm:{
-    date:"4 มิ.ย. 2026 (Day 1 Portable Gen.)", oil:114, coolant:118,
-    rows:[
-      {name:"PM 1,500 hr",hr:1500,perday:24,note:"บนกระดาน: ≈ 3 เดือน / 2 วัน"},
-      {name:"PM 6,000 hr",hr:6000,perday:24,note:"บนกระดาน: ≈ 1 ปี / 2 วัน"},
-      {name:"PM 40,000 hr",hr:40000,perday:24,note:"บนกระดาน: ≈ 4 ปี / 4 เดือน"},
-      {name:"PM Coolant system",hr:2000,perday:24,note:"2,000–2,500 hr (ตุลาคม)"}
-    ]
-  }
-};
-const TABS=[["atlas","Atlas Copco"],["gen","Gen 1000"],["cons","วัสดุสิ้นเปลือง"],["pm","ข้อมูล PM"]];
-const KEY="genPartsData";
-let data, cur="atlas";
-
-const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-const fmt=n=>Number(n||0).toLocaleString("th-TH",{maximumFractionDigits:2});
-const order=r=>Math.max((+r.req||0)-(+r.stock||0),0);
-
-function load(){
-  const h=location.hash;
-  if(h.startsWith("#d=")){
-    try{
-      let b=h.slice(3).replace(/-/g,"+").replace(/_/g,"/");
-      while(b.length%4)b+="=";
-      data=JSON.parse(decodeURIComponent(escape(atob(b))));
-      save(); history.replaceState(null,"",location.pathname);
-      toast("โหลดข้อมูลจากลิงก์แชร์แล้ว"); return;
-    }catch(e){console.warn(e)}
-  }
-  const s=localStorage.getItem(KEY);
-  data=s?JSON.parse(s):structuredClone(DEFAULT);
-}
-function save(){
-  localStorage.setItem(KEY,JSON.stringify(data));
-  document.getElementById("saved").textContent="บันทึกล่าสุด "+new Date().toLocaleTimeString("th-TH");
-}
-function toast(msg){
-  const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block";
-  clearTimeout(t._t); t._t=setTimeout(()=>t.style.display="none",2500);
-}
-
-function renderTabs(){
-  document.getElementById("tabs").innerHTML=TABS.map(([k,l])=>
-    `<button class="tab ${k===cur?"active":""}" onclick="cur='${k}';render()">${l}</button>`).join("");
-}
-function render(){ renderTabs(); cur==="pm"?renderPM():renderParts(cur); }
-
-function summaryHTML(k){
-  const rows=data[k], need=rows.filter(r=>order(r)>0).length;
-  return `<div class="card"><small>จำนวนรายการ</small><b>${rows.length}</b></div>
-    <div class="card red"><small>รายการที่ต้องสั่งเพิ่ม</small><b>${need}</b></div>
-    <div class="card green"><small>รายการที่ครบแล้ว</small><b>${rows.length-need}</b></div>`;
-}
-function renderParts(k){
-  const brand=k==="gen";
-  const txt=(i,f,v)=>`<input value="${esc(v)}" oninput="upd('${k}',${i},'${f}',this.value)">`;
-  const num=(i,f,v)=>`<input class="num" type="number" step="any" min="0" value="${v}" oninput="upd('${k}',${i},'${f}',this.value)">`;
-  const rows=data[k].map((r,i)=>{const o=order(r);return `<tr>
-    <td>${i+1}</td><td>${txt(i,"name",r.name)}</td><td>${txt(i,"part",r.part)}</td>
-    ${brand?`<td>${txt(i,"brand",r.brand)}</td>`:""}
-    <td>${num(i,"req",r.req)}</td><td>${num(i,"stock",r.stock)}</td>
-    <td class="order ${o>0?"need":"ok"}" id="o-${k}-${i}">${fmt(o)}</td>
-    <td>${txt(i,"unit",r.unit)}</td><td>${txt(i,"note",r.note)}</td>
-    <td><button class="del" title="ลบ" onclick="delRow('${k}',${i})">✕</button></td></tr>`}).join("");
-  document.getElementById("view").innerHTML=`
-    <div class="summary" id="sum">${summaryHTML(k)}</div>
-    <table><thead><tr><th>#</th><th>รายการ</th><th>Part No. / รายละเอียด</th>${brand?"<th>ยี่ห้อ</th>":""}
-    <th>จำนวนที่ต้องการ</th><th>คงเหลือในสต็อก</th><th>ต้องสั่งเพิ่ม</th><th>หน่วย</th><th>หมายเหตุ</th><th></th></tr></thead>
-    <tbody>${rows}</tbody></table>
-    <button class="add" onclick="addRow('${k}')">＋ เพิ่มรายการ</button>`;
-}
-function upd(k,i,f,v){
-  const r=data[k][i]; r[f]=(f==="req"||f==="stock")?(parseFloat(v)||0):v;
-  const o=order(r), c=document.getElementById(`o-${k}-${i}`);
-  if(c){c.textContent=fmt(o); c.className="order "+(o>0?"need":"ok");}
-  document.getElementById("sum").innerHTML=summaryHTML(k); save();
-}
-function addRow(k){data[k].push(R("","","",0,"ea",""));save();render();}
-function delRow(k,i){if(confirm("ลบรายการ \""+(data[k][i].name||"ไม่มีชื่อ")+"\" ?")){data[k].splice(i,1);save();render();}}
-
-function dur(hr,pd){
-  if(!pd)return {d:0,m:0,y:0,t:"-"};
-  const d=hr/pd, y=Math.floor(d/365), rem=d-y*365, m=Math.floor(rem/30), dd=Math.round(rem-m*30);
-  const t=[y?y+" ปี":"",m?m+" เดือน":"",dd?dd+" วัน":""].filter(Boolean).join(" ")||"0 วัน";
-  return {d,m:d/30.42,y:d/365,t};
-}
-function renderPM(){
-  const p=data.pm;
-  const rows=p.rows.map((r,i)=>{const x=dur(r.hr,r.perday);return `<tr>
-    <td><input value="${esc(r.name)}" oninput="updPM(${i},'name',this.value)"></td>
-    <td><input class="num" type="number" min="0" value="${r.hr}" oninput="updPM(${i},'hr',this.value)"></td>
-    <td><input class="num" type="number" min="1" max="24" value="${r.perday}" oninput="updPM(${i},'perday',this.value)"></td>
-    <td class="calc" id="pd-${i}">${fmt(x.d)}</td><td class="calc" id="pm-${i}">${fmt(x.m)}</td>
-    <td class="calc" id="py-${i}">${fmt(x.y)}</td><td class="calc" id="pt-${i}">≈ ${x.t}</td>
-    <td><input value="${esc(r.note)}" oninput="updPM(${i},'note',this.value)"></td>
-    <td><button class="del" onclick="delPM(${i})">✕</button></td></tr>`}).join("");
-  document.getElementById("view").innerHTML=`
-    <h3>ข้อมูลน้ำมัน / น้ำหล่อเย็น</h3>
-    <table style="min-width:400px;max-width:600px"><tr><th>วันที่</th><td><input value="${esc(p.date)}" oninput="data.pm.date=this.value;save()"></td></tr>
-    <tr><th>Engine lube oil (ลิตร)</th><td><input class="num" type="number" value="${p.oil}" oninput="data.pm.oil=+this.value;save()"></td></tr>
-    <tr><th>Coolant water (ลิตร)</th><td><input class="num" type="number" value="${p.coolant}" oninput="data.pm.coolant=+this.value;save()"></td></tr></table>
-    <h3>รอบการบำรุงรักษา (คำนวณอัตโนมัติ)</h3>
-    <table><thead><tr><th>รายการ PM</th><th>ชั่วโมงทำงาน (hr)</th><th>เดินเครื่อง (hr/วัน)</th><th>จำนวนวัน</th>
-    <th>ประมาณ (เดือน)</th><th>ประมาณ (ปี)</th><th>ระยะเวลา</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${rows}</tbody></table>
-    <button class="add" onclick="data.pm.rows.push({name:'',hr:0,perday:24,note:''});save();render()">＋ เพิ่มรายการ PM</button>`;
-}
-function updPM(i,f,v){
-  const r=data.pm.rows[i]; r[f]=(f==="hr"||f==="perday")?(parseFloat(v)||0):v;
-  const x=dur(r.hr,r.perday);
-  document.getElementById("pd-"+i).textContent=fmt(x.d);
-  document.getElementById("pm-"+i).textContent=fmt(x.m);
-  document.getElementById("py-"+i).textContent=fmt(x.y);
-  document.getElementById("pt-"+i).textContent="≈ "+x.t; save();
-}
-function delPM(i){if(confirm("ลบรายการ PM นี้?")){data.pm.rows.splice(i,1);save();render();}}
-
-function shareLink(){
-  if(location.protocol==="file:"){alert("ต้องอัปโหลดไฟล์นี้ขึ้นเว็บก่อน จึงจะได้ลิงก์ที่ส่งให้คนอื่นเปิดได้");}
-  const b=btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  const url=location.href.split("#")[0]+"#d="+b;
-  if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast("คัดลอกลิงก์แล้ว (รวมตัวเลขปัจจุบัน)"),()=>prompt("คัดลอกลิงก์นี้:",url));}
-  else prompt("คัดลอกลิงก์นี้:",url);
-}
-function exportCSV(){
-  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  let out=[];
-  for(const [k,l] of TABS.slice(0,3)){
-    out.push([q(l)],["ลำดับ","รายการ","Part No.","ยี่ห้อ","จำนวนที่ต้องการ","คงเหลือ","ต้องสั่งเพิ่ม","หน่วย","หมายเหตุ"].map(q));
-    data[k].forEach((r,i)=>out.push([i+1,q(r.name),q(r.part),q(r.brand),r.req,r.stock,order(r),q(r.unit),q(r.note)]));
-    out.push([]);
-  }
-  out.push([q("ข้อมูล PM")],["รายการ","ชั่วโมง","hr/วัน","จำนวนวัน","ระยะเวลา","หมายเหตุ"].map(q));
-  data.pm.rows.forEach(r=>{const x=dur(r.hr,r.perday);out.push([q(r.name),r.hr,r.perday,x.d.toFixed(1),q(x.t),q(r.note)])});
-  const blob=new Blob(["\uFEFF"+out.map(r=>r.join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="Generator_Spare_Parts.csv"; a.click();
-}
-function resetData(){
-  if(confirm("คืนค่าเริ่มต้นทั้งหมด? ตัวเลขที่แก้ไว้จะหายไป")){data=structuredClone(DEFAULT);save();render();}
-}
-load(); render();
+var KEY="spare_gen1000_v2",db=null,mode="load";
+var D={
+gen:[["Lube oil filter Return","B7577 / Baldwin",8,"ea",0],["Lube oil filter","P551670 / Donaldson",16,"ea",0],["Water separator fuel filter","2020V30-C / Perkins",null,"ea",1],["Fuel filter","P550202 / Donaldson",12,"ea",1],["Coolant filter","WF2053 / Fleetguard",null,"ea",1],["Air filter","-",8,"ea",1],["AVR","-",1,"ea",0],["Belt Alternator","-",1,"ea",0],["Oil 15W40","-",4.5,"drum",0],["Crank seal","FP-3016792",1,"ea",0],["Rear crank shaft seal","FP-3630?-1",1,"ea",1],["ปะเก็นฝาครอบวาล์ว","-",6,"ea",1],["…over gasket","FP-3175856",3,"ea",1],["Gasket filter hand","3629389",1,"ea",0],["แทนหัวกรองน้ำมัน","-",1,"ea",1],["Clamp Exhaust","2014?9-2YD",2,"ea",1],["Pressure gauge 10 bar (140 psi)","-",1,"ea",0],["Fiber Glass filter","-",13,"pack",0],["น้ำกลั่น","-",21,"ขวด",0],["Coolant","-",300,"L",0]],
+atlas:[["Fuel filter","24603189",2,"ea",0],["Fuel pre-filter","2?11?8?960",2,"ea",1],["(อ่านไม่ชัด)","2?73?4769",2,"ea",1],["Lube oil","…75366",4,"ea",1],["Lube oil","(รหัสอ่านไม่ชัด)",2,"ea",1],["Lube oil","23075367",4,"ea",1],["Air filter","C30210/3",4,"ea",0],["Air filter","CF810",2,"ea",1],["AVR","D350",null,"ea",1],["Spark Arrestor","-",2,"ea",0]]};
+function seedDocs(sec){return D[sec].map(function(r,i){var n=i+1;return{id:sec+(n<10?"0":"")+n,sec:sec,n:r[0],p:r[1],q:r[2],u:r[3],used:0,f:r[4],ord:i}})}
+var META0={fl:[{n:"Engine lube oil",q:114,u:"Liter"},{n:"Coolant water",q:118,u:"Liter"}],iv:[{h:1500,t:"≈ 3 month / 2 day"},{h:6000,t:"≈ 1 Years / 2 day"},{h:40000,t:"≈ 4 Years / 4 month"},{h:2000,t:"PM Coolant system 2,000–2,500 hr (≈ October)"}],hpd:24};
+var S={parts:[],meta:JSON.parse(JSON.stringify(META0)),tab:"gen",q:""};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var x=parseFloat(v);return isNaN(x)?0:x}
+function fmt(x){return Math.round(x*100)/100}
+function lsave(){try{localStorage.setItem(KEY,JSON.stringify({parts:S.parts,meta:S.meta}))}catch(e){}}
+function setSt(t){document.getElementById("st").textContent=t}
+function localMode(){mode="local";try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){S.parts=o.parts;S.meta=o.meta}else{S.parts=seedDocs("gen").concat(seedDocs("atlas"))}}catch(e){S.parts=seedDocs("gen").concat(seedDocs("atlas"))}setSt("ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้");render()}
+function byId(id){return S.parts.filter(function(p){return p.id==id})[0]}
+function put(r){ // write whole doc
+ if(mode=="db"){var o=Object.assign({},r);delete o.id;db.doc("parts/"+r.id).set(o).catch(function(){setSt("บันทึกไม่ได้ (ไม่มีสิทธิ์แก้ไข?)")})}else lsave()}
+function putMeta(){if(mode=="db"){db.doc("meta/main").set(S.meta).catch(function(){setSt("บันทึกไม่ได้ (ไม่มีสิทธิ์แก้ไข?)")})}else lsave()}
+function rm(id){if(mode=="db")db.doc("parts/"+id).delete();else{S.parts=S.parts.filter(function(p){return p.id!=id});lsave()}}
+var TABS=[["gen","Gen 1000"],["atlas","Atlas Copco"],["fl","ของเหลว/รอบ"]];
+function renderTabs(){document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(S.tab==t[0]?"on":"")+'">'+t[1]+'</button>'}).join("")}
+function secList(){return S.parts.filter(function(p){return p.sec==S.tab}).sort(function(a,b){return a.ord-b.ord})}
+function list(){
+ var a=secList(),q=S.q.toLowerCase(),h='<input class="srch" id="q" placeholder="ค้นหารายการ / รหัส" value="'+esc(S.q)+'">';
+ var low=a.filter(function(r){return r.q!=null&&r.q-r.used<=0}).length;
+ h+='<div class="sum">'+a.length+' รายการ'+(low?' • หมดแล้ว '+low+' รายการ':'')+'</div>';
+ if(!a.length)h+='<div class="note">'+(mode=="load"?"กำลังโหลด…":"ยังไม่มีรายการ — กด \"คืนค่าตามกระดาน\" ด้านล่างเพื่อใส่ข้อมูลเริ่มต้น")+'</div>';
+ a.forEach(function(r){
+  if(q&&(r.n+" "+r.p).toLowerCase().indexOf(q)<0)return;
+  var rem=(r.q==null?0:r.q)-r.used;
+  h+='<div class="item'+(r.f?' f':'')+'" data-id="'+esc(r.id)+'"><div class="top"><div><div class="nm">'+esc(r.n)+'</div><div class="pn">'+esc(r.p)+'</div></div><button class="del" data-act="del" title="ลบ">×</button></div>'
+  +(r.f?'<div class="badge">⚠ อ่านจากกระดานไม่ชัด โปรดตรวจสอบ</div>':'')
+  +'<div class="row"><div class="fld">จำนวน ('+esc(r.u)+')<div class="st"><button data-act="qm">−</button><input type="number" inputmode="decimal" step="any" data-f="q" value="'+(r.q==null?'':r.q)+'"><button data-act="qp">+</button></div></div>'
+  +'<div class="fld">ใช้ไปแล้ว<div class="st"><button data-act="um">−</button><input type="number" inputmode="decimal" step="any" data-f="used" value="'+r.used+'"><button data-act="up">+</button></div></div>'
+  +'<div class="rem">คงเหลือ<b class="'+(rem<0?'neg':'')+'">'+fmt(rem)+'</b></div></div></div>'});
+ h+='<div class="add"><input id="an" placeholder="ชื่อรายการ"><input id="ap" placeholder="รหัส/ยี่ห้อ"><input id="aq" type="number" inputmode="decimal" placeholder="จำนวน"><input id="au" placeholder="หน่วย" value="ea"><button class="btn" data-act="add">+ เพิ่ม</button></div>';
+ h+='<div style="margin-top:10px"><button class="btn g" data-act="reset">คืนค่าตามกระดาน</button></div>';
+ return h}
+function fluids(){
+ var m=S.meta,h='<div class="sec">ของเหลว</div><table class="tbl"><tr><th style="text-align:left">รายการ</th><th>จำนวน</th><th>หน่วย</th></tr>';
+ m.fl.forEach(function(r,i){h+='<tr><td style="text-align:left">'+esc(r.n)+'</td><td><input type="number" inputmode="decimal" data-fl="'+i+'" value="'+r.q+'"></td><td>'+esc(r.u)+'</td></tr>'});
+ h+='</table><div class="sec">รอบบำรุงรักษา</div><div class="fld" style="margin-bottom:6px">เดินเครื่องวันละ (ชม.) <input type="number" inputmode="decimal" id="hpd" value="'+m.hpd+'" style="width:70px;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);text-align:center"></div><table class="tbl"><tr><th>ชั่วโมง</th><th>วัน</th><th>เดือน</th><th>ปี</th></tr>';
+ m.iv.forEach(function(r,i){h+='<tr><td><input type="number" inputmode="decimal" data-iv="'+i+'" value="'+r.h+'"></td><td id="d'+i+'"></td><td id="m'+i+'"></td><td id="y'+i+'"></td></tr><tr><td colspan="4" class="pn" style="text-align:left;border:0">กระดาน: '+esc(r.t)+'</td></tr>'});
+ return h+'</table><div class="note">วัน = ชั่วโมง ÷ ชม.ต่อวัน • เดือน = วัน ÷ 30.4 • ค่าบนกระดานอาจไม่ตรงกับการคำนวณ</div>'}
+function calc(){S.meta.iv.forEach(function(r,i){var d=num(r.h)/(num(S.meta.hpd)||24);[["d",d],["m",d/30.4],["y",d/365]].forEach(function(p){var x=document.getElementById(p[0]+i);if(x)x.textContent=fmt(p[1])})})}
+function render(){renderTabs();var v=document.getElementById("view");v.innerHTML=S.tab=="fl"?fluids():list();if(S.tab=="fl")calc();var q=document.getElementById("q");if(q&&S.fq){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+function remoteRefresh(){ // patch in place if someone is typing
+ var ae=document.activeElement,v=document.getElementById("view");
+ if(!(ae&&v.contains(ae)&&ae.tagName=="INPUT")){render();return}
+ if(S.tab=="fl"){return}
+ v.querySelectorAll(".item").forEach(function(it){var r=byId(it.dataset.id);if(!r)return;
+  ["q","used"].forEach(function(f){var inp=it.querySelector('[data-f="'+f+'"]');if(inp!==ae)inp.value=r[f]==null?"":r[f]});upd(it,r)})}
+function upd(it,r){r=r||byId(it.dataset.id);var rem=(r.q==null?0:r.q)-r.used,b=it.querySelector(".rem b");b.textContent=fmt(rem);b.className=rem<0?"neg":""}
+document.addEventListener("click",function(e){
+ var t=e.target;if(t.dataset.tab){S.tab=t.dataset.tab;S.q="";S.fq=0;render();return}
+ var a=t.dataset.act;if(!a)return;
+ if(a=="add"){var n=document.getElementById("an").value.trim();if(!n)return;var qv=document.getElementById("aq").value;
+  var r={sec:S.tab,n:n,p:document.getElementById("ap").value||"-",q:qv===""?null:num(qv),u:document.getElementById("au").value||"ea",used:0,f:0,ord:Date.now()};
+  r.id=mode=="db"?db.collection("parts").doc().id:"l"+r.ord;if(mode!="db")S.parts.push(r);put(r);render();return}
+ if(a=="reset"){if(t.dataset.sure){var sec=S.tab,ds=seedDocs(sec);secList().forEach(function(p){if(!ds.some(function(d){return d.id==p.id}))rm(p.id)});
+   if(mode!="db")S.parts=S.parts.filter(function(p){return p.sec!=sec}).concat(ds);ds.forEach(put);render()}else{t.dataset.sure=1;t.textContent="กดอีกครั้งเพื่อยืนยัน (ข้อมูลที่แก้จะหาย)"}return}
+ var it=t.closest(".item");if(!it)return;var r=byId(it.dataset.id);if(!r)return;
+ if(a=="del"){if(t.dataset.sure){rm(r.id);if(mode!="db")render()}else{t.dataset.sure=1;t.textContent="ลบ?";t.style.color="var(--bad)"}return}
+ if(a=="qm")r.q=Math.max(0,num(r.q)-1);if(a=="qp")r.q=num(r.q)+1;
+ if(a=="um")r.used=Math.max(0,r.used-1);if(a=="up")r.used=r.used+1;
+ it.querySelector('[data-f="q"]').value=r.q==null?"":r.q;it.querySelector('[data-f="used"]').value=r.used;upd(it,r);put(r)});
+document.addEventListener("input",function(e){var t=e.target;
+ if(t.id=="q"){S.q=t.value;S.fq=1;render();return}
+ if(t.dataset.f){var it=t.closest(".item"),r=byId(it.dataset.id);r[t.dataset.f]=t.value===""&&t.dataset.f=="q"?null:num(t.value);upd(it,r)}
+ if(t.dataset.fl!=null)S.meta.fl[t.dataset.fl].q=num(t.value);
+ if(t.dataset.iv!=null){S.meta.iv[t.dataset.iv].h=num(t.value);calc()}
+ if(t.id=="hpd"){S.meta.hpd=num(t.value);calc()}});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.dataset.f){var it=t.closest(".item");put(byId(it.dataset.id))}
+ else if(t.dataset.fl!=null||t.dataset.iv!=null||t.id=="hpd")putMeta()});
+render();
+localMode();
+function toast(t){setSt(t)}
+document.getElementById("exp").onclick=function(){
+ var blob=new Blob([JSON.stringify({parts:S.parts,meta:S.meta},null,1)],{type:"application/json"});
+ var u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download="spare-parts-backup.json";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)};
+document.getElementById("imp").onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+ rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o.parts||!o.meta)throw 0;S.parts=o.parts;S.meta=o.meta;lsave();render();toast("นำเข้าข้อมูลแล้ว")}catch(x){toast("ไฟล์ไม่ถูกต้อง")}};rd.readAsText(f);e.target.value=""};
 </script>
 </body>
 </html>
