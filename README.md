@@ -1,2 +1,2 @@
 # Spare-parts-Generator-BUK
-BUK-PPS
+index.html
